@@ -1,0 +1,5 @@
+flask
+pypdf
+scikit-learn
+nltk
+werkzeug

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Resume Analyzer</h1>
+
+    <p>
+        Upload your resume and check your internship readiness score.
+    </p>
+
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="resume" accept=".pdf" required>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+
+    {% if score %}
+
+    <div class="result">
+
+        <h2>Resume Score: {{score}}%</h2>
+
+
+        <h3>Missing Skills:</h3>
+
+        {% if missing %}
+
+            <ul>
+
+            {% for skill in missing %}
+
+                <li>{{skill}}</li>
+
+            {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>
+                🎉 Great! Your resume contains all required skills.
+            </p>
+
+        {% endif %}
+
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+</html>
